@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atelier Mehlika — Curated Gift Experience</title>
+<style>
+  /* ─── RESET & BASE ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:    #02050d;
+    --navy:     #050b19;
+    --navy-2:   #081229;
+    --sapphire: #0d1d3f;
+    --gold:     #c9a84c;
+    --gold-lt:  #e8c97a;
+    --gold-dim: #7a5f28;
+    --cream:    #f5edd8;
+    --champagne:#e8dcc8;
+    --glass-bg: rgba(255,255,255,0.04);
+    --glass-border: rgba(201,168,76,0.18);
+    --glow:     rgba(201,168,76,0.15);
+    --text-main:#e8dcc8;
+    --text-sub: rgba(232,220,200,0.55);
+    --radius:   16px;
+    --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: linear-gradient(180deg, #02050d 0%, #050b19 46%, #081229 100%);
+    color: var(--text-main);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* ─── CLEAN DEPTH LAYER ─── */
+  .ambient { display: none; }
+
+  /* ─── SCREENS ─── */
+  .screen {
+    display: none; min-height: 100vh;
+    position: relative; z-index: 1;
+    padding: 60px 24px;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .screen.active { display: flex; animation: fadeInUp 0.7s ease forwards; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .eyebrow {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+
+  /* ─── BRAND LOCKUP ─── */
+  .brand-lockup {
+    text-align: center;
+    margin-bottom: 22px;
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0 72px;
+  }
+
+  .brand-lockup::before,
+  .brand-lockup::after {
+    content: '';
+    position: absolute;
+    top: 54%;
+    width: 46px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,201,122,0.72));
+  }
+  .brand-lockup::before { right: calc(100% - 46px); }
+  .brand-lockup::after  { left: calc(100% - 46px); transform: rotate(180deg); }
+
+  .brand-atelier {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(232,201,122,0.82);
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .brand-name {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: clamp(46px, 6vw, 78px);
+    font-weight: 300;
+    letter-spacing: 7px;
+    line-height: .98;
+    background: linear-gradient(135deg, #fff6df 0%, #e8c97a 36%, #c9a84c 68%, #f5edd8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 38px rgba(201,168,76,0.22);
+  }
+
+  .brand-submark {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(232,220,200,0.62);
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 600px) {
+    .brand-lockup { padding: 0 34px; }
+    .brand-lockup::before,
+    .brand-lockup::after { width: 24px; }
+    .brand-lockup::before { right: calc(100% - 24px); }
+    .brand-lockup::after  { left: calc(100% - 24px); }
+    .brand-name { letter-spacing: 4px; }
+  }
+
+  h1.display {
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 300; line-height: 1.08;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--gold-lt) 50%, var(--champagne) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 28px;
+  }
+
+  h2.section-title {
+    font-size: clamp(26px, 4vw, 48px);
+    font-weight: 300; line-height: 1.15;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--cream), var(--gold-lt));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 12px; text-align: center;
+  }
+
+  .subtitle {
+    font-size: clamp(15px, 2vw, 18px);
+    color: var(--text-sub); line-height: 1.75;
+    max-width: 520px; text-align: center;
+    font-style: italic; margin-bottom: 48px;
+  }
+
+
+
+  .brand-line {
+    margin-top: -24px;
+    margin-bottom: 36px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    color: rgba(232, 201, 122, 0.88);
+  }
+
+  .luxury-caption {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+    color: rgba(232,220,200,0.52);
+  }
+
+  /* ─── GLASS CARD ─── */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius);
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold), var(--gold-lt));
+    color: var(--black); font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    border: none; border-radius: 60px; cursor: pointer;
+    box-shadow: 0 0 40px rgba(201,168,76,0.3), 0 8px 32px rgba(0,0,0,0.4);
+    transition: var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before, .btn-primary::after {
+    content: '✦';
+    position: absolute;
+    color: rgba(255,255,255,0.72);
+    font-size: 9px;
+    line-height: 1;
+    pointer-events: none;
+    text-shadow: 0 0 8px rgba(255,245,210,0.8);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .btn-primary::before { top: 9px; right: 18px; }
+  .btn-primary::after { bottom: 9px; left: 20px; font-size: 7px; }
+  .btn-primary:hover::before, .btn-primary:hover::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.48), 0 0 18px rgba(201,168,76,0.22);
+  }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-sub); font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    border-radius: 60px; cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto;
+  }
+
+  /* ─── PROGRESS ─── */
+  .progress-wrap {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 2px; z-index: 100; display: none;
+  }
+  .progress-wrap.visible { display: block; }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-lt));
+    transition: width 0.5s ease;
+    box-shadow: 0 0 12px rgba(201,168,76,0.6);
+  }
+
+  /* ─── STEP INDICATOR ─── */
+  .step-indicator {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 40px;
+  }
+  .step-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.3);
+    transition: var(--transition);
+  }
+  .step-dot.active {
+    background: var(--gold);
+    box-shadow: 0 0 10px rgba(201,168,76,0.5);
+    width: 24px; border-radius: 4px;
+  }
+  .step-dot.done {
+    background: rgba(201,168,76,0.5);
+  }
+
+  /* ─── SELECTION CARDS ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    max-width: 800px; width: 100%;
+    margin-bottom: 36px;
+  }
+
+  .sel-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 24px 18px;
+    cursor: pointer; text-align: center;
+    transition: var(--transition);
+    position: relative; overflow: hidden;
+    backdrop-filter: blur(12px);
+  }
+  .sel-card::before {
+    content: ''; position: absolute;
+    inset: 0; opacity: 0;
+    background: radial-gradient(circle at center, rgba(201,168,76,0.12), transparent 70%);
+    transition: var(--transition);
+  }
+  .sel-card:hover::before { opacity: 1; }
+  .sel-card:hover {
+    border-color: rgba(201,168,76,0.45);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 40px rgba(201,168,76,0.12), 0 0 0 1px rgba(201,168,76,0.1);
+  }
+  .sel-card.selected {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    box-shadow: 0 0 30px rgba(201,168,76,0.2), inset 0 0 20px rgba(201,168,76,0.05);
+  }
+  .sel-card.selected::after {
+    content: '✓';
+    position: absolute; top: 10px; right: 12px;
+    color: var(--gold); font-size: 13px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-weight: 600;
+  }
+  .card-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+  .card-label {
+    font-size: 14px; font-weight: 500;
+    color: var(--champagne); letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    font-size: 11px; color: var(--text-sub);
+    line-height: 1.5;
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+
+  /* ─── BUDGET SLIDER ─── */
+  .budget-wrap {
+    width: 100%; max-width: 480px;
+    padding: 32px 36px;
+    text-align: center;
+  }
+  .budget-display {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 300; color: var(--gold-lt);
+    letter-spacing: -1px; margin-bottom: 8px;
+    font-family: 'Georgia', serif;
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+  }
+  .budget-label {
+    font-size: 11px; letter-spacing: 3px;
+    color: var(--text-sub); text-transform: uppercase;
+    font-family: 'Helvetica Neue', sans-serif;
+    margin-bottom: 28px;
+  }
+  input[type=range] {
+    -webkit-appearance: none; width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold) var(--pct, 25%), rgba(201,168,76,0.15) 0);
+    border-radius: 2px; outline: none; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+    box-shadow: 0 0 16px rgba(201,168,76,0.5);
+    border: 2px solid var(--black);
+    cursor: pointer; transition: transform 0.2s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .budget-tiers {
+    display: flex; justify-content: space-between;
+    margin-top: 14px;
+  }
+  .budget-tier {
+    font-size: 10px; color: var(--text-sub);
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+
+  /* ─── RESULT SCREEN ─── */
+  .result-header {
+    max-width: 700px; text-align: center; margin-bottom: 52px;
+  }
+  .result-profile {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 14px 28px;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 60px; margin-bottom: 24px;
+  }
+  .profile-icon { font-size: 22px; }
+  .profile-text {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .gift-card {
+    max-width: 700px; width: 100%;
+    padding: 32px 36px; margin-bottom: 16px;
+    transition: var(--transition);
+    position: relative;
+  }
+  .gift-card:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 50px rgba(0,0,0,0.3), 0 0 0 1px rgba(201,168,76,0.08);
+  }
+  .gift-number {
+    position: absolute; top: 24px; right: 28px;
+    font-size: 11px; color: var(--gold-dim);
+    font-family: 'Helvetica Neue', sans-serif;
+    letter-spacing: 2px;
+  }
+  .gift-title {
+    font-size: 20px; font-weight: 400;
+    color: var(--cream); margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  .gift-desc {
+    font-size: 14px; color: var(--text-sub);
+    line-height: 1.75; margin-bottom: 20px;
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+  .gift-tags {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tag {
+    padding: 4px 12px;
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    font-family: 'Helvetica Neue', sans-serif;
+    color: var(--gold); border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px;
+  }
+  .gift-why {
+    font-size: 12px; color: var(--gold);
+    letter-spacing: 0.5px; margin-bottom: 6px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-style: italic;
+  }
+  .gift-how {
+    font-size: 13px; color: rgba(232,220,200,0.7);
+    line-height: 1.6;
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+  .gift-note-preview {
+    margin-top: 16px; padding: 14px 18px;
+    background: rgba(201,168,76,0.04);
+    border-left: 2px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    font-size: 13px; font-style: italic;
+    color: var(--champagne); line-height: 1.65;
+  }
+  .fav-btn {
+    position: absolute; bottom: 24px; right: 28px;
+    background: transparent; border: none;
+    font-size: 18px; cursor: pointer; opacity: 0.4;
+    transition: var(--transition);
+  }
+  .fav-btn:hover { opacity: 1; transform: scale(1.2); }
+  .fav-btn.active { opacity: 1; filter: drop-shadow(0 0 6px gold); }
+
+  /* ─── TABS ─── */
+  .tab-nav {
+    display: flex; gap: 2px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 60px; padding: 4px;
+    margin-bottom: 40px;
+  }
+  .tab-btn {
+    padding: 10px 22px;
+    background: transparent; border: none;
+    color: var(--text-sub); cursor: pointer;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    border-radius: 56px; transition: var(--transition);
+  }
+  .tab-btn.active {
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    box-shadow: 0 0 16px rgba(201,168,76,0.1);
+  }
+  .tab-panel { display: none; width: 100%; max-width: 700px; animation: fadeInUp 0.4s ease; }
+  .tab-panel.active { display: block; }
+
+  /* ─── NOTE GENERATOR ─── */
+  .note-output {
+    padding: 28px 32px; margin-top: 20px;
+    border-left: 2px solid var(--gold);
+  }
+  .note-text {
+    font-size: 16px; line-height: 1.85;
+    font-style: italic; color: var(--champagne);
+  }
+  .note-signature {
+    margin-top: 16px; text-align: right;
+    font-size: 13px; color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ─── BUDGET SPLIT ─── */
+  .budget-split-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 24px; margin-bottom: 10px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .split-icon { font-size: 22px; flex-shrink: 0; }
+  .split-info { flex: 1; }
+  .split-label {
+    font-size: 13px; color: var(--champagne);
+    margin-bottom: 3px;
+  }
+  .split-detail {
+    font-size: 11px; color: var(--text-sub);
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+  .split-amount {
+    font-size: 20px; font-weight: 300;
+    color: var(--gold-lt);
+  }
+  .split-pct {
+    font-size: 10px; color: var(--text-sub);
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+
+  /* ─── ERRORS ─── */
+  .error-card {
+    max-width: 700px; width: 100%;
+    padding: 30px 32px; margin-bottom: 14px;
+    position: relative; overflow: hidden;
+  }
+  .error-card::before {
+    content: '✗';
+    position: absolute; top: 24px; right: 24px;
+    color: #8b2020; font-size: 18px;
+  }
+  .error-title {
+    font-size: 17px; color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .error-desc {
+    font-size: 13px; color: var(--text-sub);
+    line-height: 1.7; margin-bottom: 14px;
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+  .error-fix {
+    font-size: 12px; color: var(--gold);
+    font-style: italic;
+  }
+  .error-fix::before { content: '→ '; }
+
+  /* ─── PRESENTATION ─── */
+  .present-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; max-width: 700px; width: 100%;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 600px) { .present-grid { grid-template-columns: 1fr; } }
+  .present-card {
+    padding: 28px 24px;
+  }
+  .present-num {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-dim); font-family: 'Helvetica Neue', sans-serif;
+    margin-bottom: 12px;
+  }
+  .present-title {
+    font-size: 18px; color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .present-body {
+    font-size: 13px; color: var(--text-sub);
+    line-height: 1.75;
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+
+  /* ─── CLOSING ─── */
+  .closing-quote {
+    font-size: clamp(20px, 3.5vw, 36px);
+    font-weight: 300; line-height: 1.5;
+    text-align: center; max-width: 680px;
+    font-style: italic; color: var(--champagne);
+    margin: 32px 0;
+  }
+  .closing-line {
+    display: block; width: 1px; height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 0 auto 32px;
+  }
+
+  /* ─── FAVORITES TOAST ─── */
+  .toast {
+    position: fixed; bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    padding: 12px 24px;
+    background: rgba(10,10,20,0.95);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 40px; color: var(--gold);
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    backdrop-filter: blur(20px);
+    transition: transform 0.35s ease;
+    z-index: 1000;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── MISC ─── */
+  .max-w { max-width: 700px; width: 100%; }
+  .center { text-align: center; }
+  .gold-text { color: var(--gold); }
+  .spacer { height: 20px; }
+
+  input[type=text], input[type=number], textarea {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px; color: var(--cream);
+    padding: 14px 18px;
+    font-size: 14px; font-family: 'Helvetica Neue', sans-serif;
+    width: 100%; outline: none;
+    transition: border-color 0.3s;
+  }
+  input:focus, textarea:focus { border-color: rgba(201,168,76,0.5); }
+
+  select {
+    background: rgba(8,8,16,0.9);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px; color: var(--cream);
+    padding: 14px 18px; font-size: 14px;
+    width: 100%; outline: none; cursor: pointer;
+    font-family: 'Helvetica Neue', sans-serif;
+    transition: border-color 0.3s;
+  }
+  select:focus { border-color: rgba(201,168,76,0.5); }
+
+  label.field-label {
+    display: block;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-sub); font-family: 'Helvetica Neue', sans-serif;
+    margin-bottom: 8px; margin-top: 18px;
+  }
+
+  .nav-back {
+    position: fixed; top: 24px; left: 24px;
+    z-index: 200; display: none;
+  }
+  .nav-back.visible { display: block; }
+
+  .fav-badge {
+    position: fixed; top: 24px; right: 24px;
+    z-index: 200; display: none;
+    align-items: center; gap: 8px;
+    padding: 10px 18px;
+    background: rgba(10,10,20,0.9);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 40px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gold);
+    backdrop-filter: blur(16px);
+    cursor: pointer; transition: var(--transition);
+  }
+  .fav-badge:hover { border-color: var(--gold); }
+  .fav-badge.visible { display: flex; }
+
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .gift-card, .error-card { padding: 24px 20px; }
+    .tab-btn { padding: 10px 14px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ambient -->
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+
+<!-- Progress -->
+<div class="progress-wrap" id="progress">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- Back Button -->
+<div class="nav-back" id="navBack">
+  <button class="btn-ghost" onclick="goBack()">← Geri</button>
+</div>
+
+<!-- Favorites Badge -->
+<div class="fav-badge" id="favBadge" onclick="showFavorites()">
+  ♡ <span id="favCount">0</span> Favori
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 0 — INTRO
+════════════════════════════════════════════ -->
+<div class="screen active" id="s0">
+  <div class="brand-lockup"><span class="brand-atelier">Atelier</span><span class="brand-name">Mehlika</span></div>
+  <div class="brand-submark">Curated Gift Experience</div>
+  <h1 class="display" style="text-align:center">
+    Zarafet<br>seçimle<br>başlar.
+  </h1>
+  <div class="divider"></div>
+  <p class="subtitle">
+    Atelier Mehlika, hediyeyi yalnızca bir nesne değil,<br>
+    incelikle seçilmiş bir hatıra olarak görür.<br>
+    Senin için en doğru seçimi birlikte bulalım.
+  </p>
+  <div class="brand-line">
+    Seçilen değil, hatırlanan hediyeler
+  </div>
+  <button class="btn-primary" onclick="goTo(1)">
+    Deneyimi Başlat &nbsp;→
+  </button>
+  <div style="margin-top: 56px; text-align:center;">
+    <span class="luxury-caption">
+      incelik &nbsp;·&nbsp; hatıra &nbsp;·&nbsp; özen
+    </span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 1 — KİME?
+════════════════════════════════════════════ -->
+<div class="screen" id="s1">
+  <div class="step-indicator" id="dots1"></div>
+  <div class="eyebrow">Adım 1 / 5</div>
+  <h2 class="section-title">Bu hediye kime?</h2>
+  <p class="subtitle" style="margin-bottom:32px;">
+    Her ilişkinin dili farklıdır.
+  </p>
+  <div class="cards-grid" id="grid-who">
+    <div class="sel-card" data-val="partner" onclick="selectCard(this,'who')">
+      <span class="card-icon">💛</span>
+      <div class="card-label">Sevgili / Eş</div>
+      <div class="card-desc">En derin bağ, en özel seçim</div>
+    </div>
+    <div class="sel-card" data-val="mother" onclick="selectCard(this,'who')">
+      <span class="card-icon">🌸</span>
+      <div class="card-label">Anne</div>
+      <div class="card-desc">Sıcaklık ve şefkatin dili</div>
+    </div>
+    <div class="sel-card" data-val="father" onclick="selectCard(this,'who')">
+      <span class="card-icon">🏛️</span>
+      <div class="card-label">Baba</div>
+      <div class="card-desc">Güç ve zarafetin buluşması</div>
+    </div>
+    <div class="sel-card" data-val="friend" onclick="selectCard(this,'who')">
+      <span class="card-icon">✨</span>
+      <div class="card-label">Arkadaş</div>
+      <div class="card-desc">Paylaşılan anıların yansıması</div>
+    </div>
+    <div class="sel-card" data-val="sibling" onclick="selectCard(this,'who')">
+      <span class="card-icon">🌿</span>
+      <div class="card-label">Kardeş</div>
+      <div class="card-desc">Büyüyüp gelen anlayış</div>
+    </div>
+    <div class="sel-card" data-val="colleague" onclick="selectCard(this,'who')">
+      <span class="card-icon">🤝</span>
+      <div class="card-label">İş Arkadaşı</div>
+      <div class="card-desc">Şık, sınırları bilen seçimler</div>
+    </div>
+    <div class="sel-card" data-val="mentor" onclick="selectCard(this,'who')">
+      <span class="card-icon">🕊️</span>
+      <div class="card-label">Mentor / Hoca</div>
+      <div class="card-desc">Saygı ve minnetin somutlaşması</div>
+    </div>
+    <div class="sel-card" data-val="child" onclick="selectCard(this,'who')">
+      <span class="card-icon">🌟</span>
+      <div class="card-label">Çocuk</div>
+      <div class="card-desc">Hayal gücüne dokunan sevinç</div>
+    </div>
+  </div>
+  <button class="btn-primary" id="btn1" onclick="goTo(2)" disabled style="opacity:0.4">
+    Devam &nbsp;→
+  </button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 2 — ÖZEL GÜN
+════════════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="step-indicator" id="dots2"></div>
+  <div class="eyebrow">Adım 2 / 5</div>
+  <h2 class="section-title">Hangi özel gün?</h2>
+  <p class="subtitle" style="margin-bottom:32px;">
+    Anın ruhu, hediyenin dilini belirler.
+  </p>
+  <div class="cards-grid" id="grid-occasion">
+    <div class="sel-card" data-val="birthday" onclick="selectCard(this,'occasion')">
+      <span class="card-icon">🎂</span>
+      <div class="card-label">Doğum Günü</div>
+      <div class="card-desc">Yılın o bir günü</div>
+    </div>
+    <div class="sel-card" data-val="anniversary" onclick="selectCard(this,'occasion')">
+      <span class="card-icon">🥂</span>
+      <div class="card-label">Yıldönümü</div>
+      <div class="card-desc">Birlikte geçen zamanın kutlaması</div>
+    </div>
+    <div class="sel-card" data-val="valentines" onclick="selectCard(this,'occasion')">
+      <span class="card-icon">🌹</span>
+      <div class="card-label">Sevgililer Günü</div>
+      <div class="card-desc">Sözsüz söylenen her şey</div>
+    </div>
+    <div class="sel-card" data-val="graduation" onclick="selectCard(this,'occasion')">
+      <span class="card-icon">🎓</span>
+      <div class="card-label">Mezuniyet</div>
+      <div class="card-desc">Bir dönemin zafer anı</div>
+    </div>
+    <div class="sel-card" data-val="promotion" onclick="selectCard(this,'occasion')">
+      <span class="card-icon">🏆</span>
+      <div class="card-label">Terfi / Başarı</div>
+      <div class="card-desc">Hak edilmiş başarının tescili</div>
+    </div>
+    <div class="sel-card" data-val="mothers" onclick="selectCard(this,'occasion')">
+      <span class="card-icon">💐</span>
+      <div class="card-label">Anneler / Babalar</div>
+      <div class="card-desc">Minnetin en saf hali</div>
+    </div>
+    <div class="sel-card" data-val="newyear" onclick="selectCard(this,'occasion')">
+      <span class="card-icon">🌙</span>
+      <div class="card-label">Yeni Yıl</div>
+      <div class="card-desc">Yeni başlangıçların umudu</div>
+    </div>
+    <div class="sel-card" data-val="justbecause" onclick="selectCard(this,'occasion')">
+      <span class="card-icon">🪷</span>
+      <div class="card-label">Sadece Öyle</div>
+      <div class="card-desc">En güçlü neden: nedensizlik</div>
+    </div>
+  </div>
+  <button class="btn-primary" id="btn2" onclick="goTo(3)" disabled style="opacity:0.4">
+    Devam &nbsp;→
+  </button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 3 — BÜTÇE
+════════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="step-indicator" id="dots3"></div>
+  <div class="eyebrow">Adım 3 / 5</div>
+  <h2 class="section-title">Bütçeniz?</h2>
+  <p class="subtitle" style="margin-bottom:32px;">
+    Değer parayla ölçülmez — ama seçenekleri şekillendirir.
+  </p>
+  <div class="glass budget-wrap">
+    <div class="budget-display" id="budgetDisplay">₺ 1.500</div>
+    <div class="budget-label">Tahmini bütçe</div>
+    <input type="range" id="budgetSlider"
+      min="200" max="20000" step="100" value="1500"
+      oninput="updateBudget(this.value)"
+    />
+    <div class="budget-tiers">
+      <span class="budget-tier">₺200</span>
+      <span class="budget-tier">₺5.000</span>
+      <span class="budget-tier">₺10.000</span>
+      <span class="budget-tier">₺20.000+</span>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn-primary" onclick="saveBudgetGoTo(4)">
+    Devam &nbsp;→
+  </button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 4 — KİŞİLİK TARZI
+════════════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="step-indicator" id="dots4"></div>
+  <div class="eyebrow">Adım 4 / 5</div>
+  <h2 class="section-title">Kişilik tarzı?</h2>
+  <p class="subtitle" style="margin-bottom:32px;">
+    Hediye, alıcının dünyasıyla konuşmalı.
+  </p>
+  <div class="cards-grid" id="grid-personality">
+    <div class="sel-card" data-val="classic" onclick="selectCard(this,'personality')">
+      <span class="card-icon">🏺</span>
+      <div class="card-label">Klasik & Zarif</div>
+      <div class="card-desc">Zamanı aşan tercihler</div>
+    </div>
+    <div class="sel-card" data-val="creative" onclick="selectCard(this,'personality')">
+      <span class="card-icon">🎨</span>
+      <div class="card-label">Yaratıcı & Sanatsal</div>
+      <div class="card-desc">Alışılmışın dışında ruhlar</div>
+    </div>
+    <div class="sel-card" data-val="adventurous" onclick="selectCard(this,'personality')">
+      <span class="card-icon">🧭</span>
+      <div class="card-label">Maceracı & Aktif</div>
+      <div class="card-desc">Her günü keşif sayar</div>
+    </div>
+    <div class="sel-card" data-val="intellectual" onclick="selectCard(this,'personality')">
+      <span class="card-icon">📚</span>
+      <div class="card-label">Entelektüel & Derin</div>
+      <div class="card-desc">Düşüncede yaşayan zihinler</div>
+    </div>
+    <div class="sel-card" data-val="wellness" onclick="selectCard(this,'personality')">
+      <span class="card-icon">🌿</span>
+      <div class="card-label">Huzur & İyi Hisler</div>
+      <div class="card-desc">Kendi iç ritmine uyan biri</div>
+    </div>
+    <div class="sel-card" data-val="tech" onclick="selectCard(this,'personality')">
+      <span class="card-icon">⚡</span>
+      <div class="card-label">Teknoloji & Modern</div>
+      <div class="card-desc">Geleceği bugün yaşar</div>
+    </div>
+  </div>
+  <button class="btn-primary" id="btn4" onclick="goTo(5)" disabled style="opacity:0.4">
+    Devam &nbsp;→
+  </button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 5 — HEDİYENİN HİSSİ
+════════════════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="step-indicator" id="dots5"></div>
+  <div class="eyebrow">Adım 5 / 5</div>
+  <h2 class="section-title">Hediyenin hissi?</h2>
+  <p class="subtitle" style="margin-bottom:32px;">
+    Hediye açıldığında ne hissettirmeli?
+  </p>
+  <div class="cards-grid" id="grid-feeling">
+    <div class="sel-card" data-val="luxury" onclick="selectCard(this,'feeling')">
+      <span class="card-icon">👑</span>
+      <div class="card-label">Ayrıcalıklı</div>
+      <div class="card-desc">"Sen çok özelsin" mesajı</div>
+    </div>
+    <div class="sel-card" data-val="emotional" onclick="selectCard(this,'feeling')">
+      <span class="card-icon">💫</span>
+      <div class="card-label">Duygusal & Derin</div>
+      <div class="card-desc">Yıllarca hatırlanacak an</div>
+    </div>
+    <div class="sel-card" data-val="playful" onclick="selectCard(this,'feeling')">
+      <span class="card-icon">🎭</span>
+      <div class="card-label">Eğlenceli & Sürpriz</div>
+      <div class="card-desc">Anlık sevinç patlaması</div>
+    </div>
+    <div class="sel-card" data-val="practical" onclick="selectCard(this,'feeling')">
+      <span class="card-icon">🎯</span>
+      <div class="card-label">Zarif & Kullanışlı</div>
+      <div class="card-desc">Her gün hatırlatan detay</div>
+    </div>
+    <div class="sel-card" data-val="experience" onclick="selectCard(this,'feeling')">
+      <span class="card-icon">🌅</span>
+      <div class="card-label">Deneyim & An</div>
+      <div class="card-desc">Obje değil, anı hediye et</div>
+    </div>
+  </div>
+  <button class="btn-primary" id="btn5" onclick="generateResults()" disabled style="opacity:0.4">
+    Önerilerimi Gör &nbsp;✦
+  </button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 6 — SONUÇLAR
+════════════════════════════════════════════ -->
+<div class="screen" id="s6" style="align-items:center; padding-top:80px; padding-bottom:100px;">
+
+  <div class="result-header">
+    <div class="result-profile" id="resultProfile">
+      <span class="profile-icon">✦</span>
+      <span class="profile-text" id="profileText">Hediye Profiliniz</span>
+    </div>
+    <h2 class="section-title" id="resultTitle">Seçimlerinize Özel Öneriler</h2>
+    <p class="subtitle" id="resultSubtitle">
+      Seçimleriniz analiz edildi. Aşağıdaki öneriler size özel oluşturuldu.
+    </p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('gifts')">Hediye Önerileri</button>
+    <button class="tab-btn" onclick="switchTab('note')">Not Üretici</button>
+    <button class="tab-btn" onclick="switchTab('budget')">Bütçe Planı</button>
+    <button class="tab-btn" onclick="switchTab('lastmin')">Son Dakika</button>
+  </div>
+
+  <!-- TAB: GIFTS -->
+  <div class="tab-panel active" id="tab-gifts">
+    <div id="giftCards"></div>
+  </div>
+
+  <!-- TAB: NOTE -->
+  <div class="tab-panel" id="tab-note">
+    <div class="glass" style="padding:32px; border-radius:16px;">
+      <h3 style="font-size:20px; color:var(--cream); margin-bottom:8px; font-weight:300;">
+        Kişisel Not Oluşturucu
+      </h3>
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:24px; font-family:'Helvetica Neue',sans-serif; line-height:1.7;">
+        Hediyenizle birlikte sunacağınız notu birlikte yazalım.
+      </p>
+
+      <label class="field-label">Kime yazıyorsunuz?</label>
+      <input type="text" id="noteName" placeholder="Örn: Elif, Sevgilim, Anneciğim..." />
+
+      <label class="field-label">Ton seçin</label>
+      <select id="noteTone">
+        <option value="romantic">Romantik — Yüreğin derinlerinden</option>
+        <option value="warm">Sıcak — Samimi ve içten</option>
+        <option value="elegant">Zarif — Özenle seçilmiş kelimeler</option>
+        <option value="playful">Neşeli — Hafif ve güldüren</option>
+        <option value="formal">Saygılı — Resmi ve değer ifade eden</option>
+      </select>
+
+      <div class="spacer"></div>
+      <button class="btn-primary" onclick="generateNote()" style="width:100%; justify-content:center;">
+        Notumu Oluştur &nbsp;✦
+      </button>
+
+      <div id="noteOutput"></div>
+    </div>
+  </div>
+
+  <!-- TAB: BUDGET -->
+  <div class="tab-panel" id="tab-budget">
+    <div class="glass" style="padding:32px; border-radius:16px;">
+      <h3 style="font-size:20px; color:var(--cream); margin-bottom:8px; font-weight:300;">
+        Bütçe Dağıtım Planı
+      </h3>
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:24px; font-family:'Helvetica Neue',sans-serif; line-height:1.7;">
+        Toplam bütçenizi en etkili biçimde nasıl dağıtmalısınız?
+      </p>
+      <div id="budgetSplit"></div>
+    </div>
+  </div>
+
+  <!-- TAB: LAST MINUTE -->
+  <div class="tab-panel" id="tab-lastmin">
+    <div class="glass" style="padding:32px; border-radius:16px;">
+      <h3 style="font-size:20px; color:var(--cream); margin-bottom:8px; font-weight:300;">
+        Son Dakika Kurtarıcı
+      </h3>
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:24px; font-family:'Helvetica Neue',sans-serif; line-height:1.7;">
+        Bugün temin edilebilecek, yine de şık görünecek seçenekler.
+      </p>
+      <div id="lastMinCards"></div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:20px;">
+    <button class="btn-ghost" onclick="goTo(7)">Sunumu Gör</button>
+    <button class="btn-ghost" onclick="goTo(8)">Kaçınılacaklar</button>
+    <button class="btn-primary" onclick="goTo(0); resetAll()">Yeniden Başla</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 7 — SUNUM
+════════════════════════════════════════════ -->
+<div class="screen" id="s7" style="align-items:center; padding-bottom:80px;">
+  <div class="eyebrow">Sunum Sanatı</div>
+  <h2 class="section-title">Hediyeyi nasıl sunmalısınız?</h2>
+  <p class="subtitle">
+    En değerli hediye bile kötü sunulunca sıradanlaşır.<br>
+    En sıradan hediye bile ustalıkla sunulunca büyüler.
+  </p>
+  <div class="divider"></div>
+
+  <div class="present-grid">
+    <div class="glass present-card">
+      <div class="present-num">01 — Ambalaj</div>
+      <div class="present-title">Renk Uyumu</div>
+      <div class="present-body">
+        Paket rengi alıcının renk tercihlerine göre seçilmeli. Koyu tenli tonlar için krem ve altın; enerjik biri için mat siyah ve bakır kombinasyonu kusursuz etki yaratır. Parlak kırmızı veya floresan renklerden kaçının — lüks hissi her zaman mat yüzeylerden gelir.
+      </div>
+    </div>
+    <div class="glass present-card">
+      <div class="present-num">02 — Dokuma</div>
+      <div class="present-title">Kurdele & Bağ</div>
+      <div class="present-body">
+        Saten kurdele; basit fiyonk değil, asimetrik düğüm veya kuru çiçek dokunuşuyla tamamlanmalı. Kağıt ip veya ham keten bağ, "handcrafted luxury" hissi verir. Kurdele rengi ambalajla kontrast oluşturmalı — uyumlu değil, diyalog halinde.
+      </div>
+    </div>
+    <div class="glass present-card">
+      <div class="present-num">03 — İçerik Katmanlama</div>
+      <div class="present-title">Doku & Derinlik</div>
+      <div class="present-body">
+        Hediyeyi kutunun içine direkt koymayın. Önce kağıt yün veya ipek kağıt; üzerine küçük aromatik detay (kuru lavanta, tarçın çubuk, küçük kaya kristali); sonra asıl hediye. Açma eylemi bir süreci — bir ritüeli andırmalı.
+      </div>
+    </div>
+    <div class="glass present-card">
+      <div class="present-num">04 — Not Kartı</div>
+      <div class="present-title">El Yazısı Farkı</div>
+      <div class="present-body">
+        Dijital değil, elle yazılmış bir not. Küçük, kalın kağıt; temiz ve az kelime. Sol elinizle yazmak bile "özenli bir dağınıklık" hissi verebilir. Notun mekânı: ambalajın dışında, açılmadan önce görülecek yerde.
+      </div>
+    </div>
+    <div class="glass present-card">
+      <div class="present-num">05 — An Yönetimi</div>
+      <div class="present-title">Zamanlamayı Seç</div>
+      <div class="present-body">
+        Hediyeyi verme anı, hediye kadar önemlidir. Kalabalık içinde değil, ikili bir anın ortasında. Kısa bir sessizlikten sonra verin. "İşte sana" demek yerine — sadece uzatın. O sessizlik konuşacak.
+      </div>
+    </div>
+    <div class="glass present-card">
+      <div class="present-num">06 — Beklentisiz Kalın</div>
+      <div class="present-title">Tepki Beklemeyin</div>
+      <div class="present-body">
+        En sık yapılan hata: verenin, alan kişinin tepkisini "yeterince coşkulu olmadığı" için hayal kırıklığıyla karşılaması. Derin etki çoğunlukla sessizce gerçekleşir. Hediyeyi verin — sonra bırakın onu konuşsun.
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-ghost" onclick="goTo(6)">← Önerilere Dön</button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 8 — HATALAR
+════════════════════════════════════════════ -->
+<div class="screen" id="s8" style="align-items:center; padding-bottom:80px;">
+  <div class="eyebrow">Dikkat Edilmesi Gerekenler</div>
+  <h2 class="section-title">Hediyede yapılan hatalar</h2>
+  <p class="subtitle">
+    İyi niyetle yapılan bazı seçimler,<br>
+    tam tersi bir etki yaratabilir.
+  </p>
+  <div class="divider"></div>
+
+  <div class="error-card glass">
+    <div class="error-title">Fiyat = Değer yanılgısı</div>
+    <div class="error-desc">
+      "Ne kadar pahalı o kadar iyi" düşüncesi, hediyeyi bir güç gösterisine dönüştürür. Alıcı fiyatı değil, düşüncüyü hisseder. Yanlış seçilmiş pahalı bir hediye, doğru seçilmiş uygun fiyatlı bir hediyeden her zaman daha az değerlidir.
+    </div>
+    <div class="error-fix">Hediyeyi kişiyle değil, fiyatla eşleştirmeyin. Önce "o ne sever?" sorusunu sorun.</div>
+  </div>
+
+  <div class="error-card glass">
+    <div class="error-title">Hediyeyi kendiniz için seçmek</div>
+    <div class="error-desc">
+      "Ben olsam çok isterdim" cümlesiyle başlayan seçimler genellikle verenin zevkini yansıtır, alanın değil. Bu, empati eksikliğinin en yaygın biçimidir — ve alıcı bunu sezar.
+    </div>
+    <div class="error-fix">Kendinizi paranteze alın. Onun dünyasına girin, sonra seçin.</div>
+  </div>
+
+  <div class="error-card glass">
+    <div class="error-title">Son dakika çözümü olarak çiçek / çikolata</div>
+    <div class="error-desc">
+      Yanlış değil ama düşünülmemiş hissi verir. Tek başına bir çiçek buketi veya hazır çikolata kutusu, "ne alacağımı bilemedim" mesajı taşır. Kişisel dokunuş olmadan genel bir hediye, genel bir his bırakır.
+    </div>
+    <div class="error-fix">Hazır ürünü kişiselleştirin: el yazısıyla not, özel sarım, alıcının sevdiği çiçek türü.</div>
+  </div>
+
+  <div class="error-card glass">
+    <div class="error-title">Hediyeye "özür" etiketlemek</div>
+    <div class="error-desc">
+      "Beğenmezsen söyle değiştirelim", "çok iyi olmayabilir ama..." gibi önceden savunmacı yorumlar hediyenin değerini sıfırlar. Güvensizlik bulaşıcıdır — alıcı da hediyeye aynı mesafeyle yaklaşır.
+    </div>
+    <div class="error-fix">Hediyenize güvenin. Sunum güvenle yapılır — söz gerekmez.</div>
+  </div>
+
+  <div class="error-card glass">
+    <div class="error-title">İşlevselliği romantikleştirmek</div>
+    <div class="error-desc">
+      Eşinize doğum günü hediyesi olarak mutfak aleti veya temizlik ürünü almak, ne kadar lüks marka olursa olsun, soğuk bir mesaj taşır. İşlevsel hediyeler yanlış değil — yanlış zamanda ve yanlış kişiye verildiğinde sorun çıkar.
+    </div>
+    <div class="error-fix">Faydalı hediyeler arkadaşa ve iş ilişkilerine uygundur. Sevgiliye duygu satın alın.</div>
+  </div>
+
+  <div class="error-card glass">
+    <div class="error-title">Toplu satın almak</div>
+    <div class="error-desc">
+      "Herkese aynı hediyeyi aldım" yaklaşımı verimlidir ama hiçbir alıcıya özel hissettirmez. Kişiselleştirilmemiş bir hediye, "sen de dahildin" mesajı verir.
+    </div>
+    <div class="error-fix">Aynı ürünü bile alıcıya özel bir sunum veya notla kişiselleştirebilirsiniz.</div>
+  </div>
+
+  <div class="spacer"></div>
+  <button class="btn-ghost" onclick="goTo(6)">← Önerilere Dön</button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 9 — KAPANIŞ
+════════════════════════════════════════════ -->
+<div class="screen" id="s9" style="justify-content:center; min-height:100vh;">
+  <span class="closing-line"></span>
+  <div class="brand-lockup"><span class="brand-atelier">Atelier</span><span class="brand-name">Mehlika</span></div>
+  <div class="brand-submark">Curated Gift Experience</div>
+
+  <div class="closing-quote">
+    "Atelier Mehlika için hediye,<br>
+    bir seçimin zarafete,<br>
+    zarafetin hatıraya dönüşmesidir."
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="subtitle">
+    Doğru hediye pahalı olduğu için değil,<br>
+    düşünülerek seçildiği için unutulmazdır.<br>
+    Atelier Mehlika bu özeni görünür kılar.
+  </p>
+
+  <button class="btn-primary" onclick="goTo(0); resetAll()">
+    Yeni Bir Deneyim Başlat
+  </button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     FAVORİLER PANELİ
+════════════════════════════════════════════ -->
+<div id="favPanel" style="
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(8,8,16,0.92); backdrop-filter:blur(20px);
+  padding:60px 24px; overflow-y:auto;
+  animation: fadeInUp 0.4s ease;
+">
+  <div style="max-width:600px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:40px;">
+      <div>
+        <div class="eyebrow">Favori Listeniz</div>
+        <h2 class="section-title" style="text-align:left; margin-bottom:0;">Beğendikleriniz</h2>
+      </div>
+      <button class="btn-ghost" onclick="closeFavorites()">✕ Kapat</button>
+    </div>
+    <div id="favList"></div>
+    <div class="spacer"></div>
+    <button class="btn-ghost" onclick="closeFavorites()">Geri Dön</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════
+   STATE
+══════════════════════════════════ */
+const state = {
+  who: null, occasion: null,
+  budget: 1500, personality: null, feeling: null,
+  currentScreen: 0, history: [],
+  favorites: []
+};
+
+const TOTAL_STEPS = 5;
+
+/* ══════════════════════════════════
+   NAVIGATION
+══════════════════════════════════ */
+function goTo(n) {
+  const cur = document.querySelector('.screen.active');
+  if (cur) cur.classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+
+  state.history.push(state.currentScreen);
+  state.currentScreen = n;
+
+  // progress
+  const inFlow = n >= 1 && n <= 5;
+  document.getElementById('progress').classList.toggle('visible', inFlow);
+  if (inFlow) {
+    const pct = ((n-1) / TOTAL_STEPS) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+
+  // back button
+  document.getElementById('navBack').classList.toggle('visible', n > 0);
+
+  // dots
+  if (n >= 1 && n <= 5) renderDots(n, 'dots'+n);
+
+  // fav badge
+  document.getElementById('favBadge').classList.toggle('visible', state.favorites.length > 0 && n >= 6);
+
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function goBack() {
+  if (state.history.length > 0) {
+    const prev = state.history.pop();
+    const cur = document.querySelector('.screen.active');
+    if (cur) cur.classList.remove('active');
+    document.getElementById('s'+prev).classList.add('active');
+    state.currentScreen = prev;
+
+    const inFlow = prev >= 1 && prev <= 5;
+    document.getElementById('progress').classList.toggle('visible', inFlow);
+    document.getElementById('navBack').classList.toggle('visible', prev > 0);
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+}
+
+function resetAll() {
+  state.who = null; state.occasion = null;
+  state.budget = 1500; state.personality = null;
+  state.feeling = null; state.history = [];
+  state.favorites = [];
+  document.querySelectorAll('.sel-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.btn-primary[disabled]').forEach(b => { b.disabled=true; b.style.opacity='0.4'; });
+  document.getElementById('budgetSlider').value = 1500;
+  updateBudget(1500);
+  document.getElementById('favCount').textContent = '0';
+  document.getElementById('favBadge').classList.remove('visible');
+}
+
+/* ══════════════════════════════════
+   STEP DOTS
+══════════════════════════════════ */
+function renderDots(step, containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = '';
+  for (let i = 1; i <= TOTAL_STEPS; i++) {
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (i === step ? ' active' : i < step ? ' done' : '');
+    el.appendChild(d);
+  }
+}
+
+/* ══════════════════════════════════
+   CARD SELECTION
+══════════════════════════════════ */
+function selectCard(el, key) {
+  const grid = el.parentElement;
+  grid.querySelectorAll('.sel-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state[key] = el.dataset.val;
+
+  // enable next button
+  const btnMap = { who:'btn1', occasion:'btn2', personality:'btn4', feeling:'btn5' };
+  const btn = document.getElementById(btnMap[key]);
+  if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
+}
+
+/* ══════════════════════════════════
+   BUDGET
+══════════════════════════════════ */
+function updateBudget(v) {
+  state.budget = parseInt(v);
+  const formatted = state.budget.toLocaleString('tr-TR');
+  document.getElementById('budgetDisplay').textContent = '₺ ' + formatted;
+  const pct = ((v - 200) / (20000 - 200)) * 100;
+  document.getElementById('budgetSlider').style.setProperty('--pct', pct + '%');
+}
+
+function saveBudgetGoTo(n) {
+  state.budget = parseInt(document.getElementById('budgetSlider').value);
+  goTo(n);
+}
+
+/* ══════════════════════════════════
+   GIFT DATABASE
+══════════════════════════════════ */
+const giftDB = {
+
+  // ── PARTNER ──
+  partner_anniversary_classic_emotional: [
+    { title: "Kişiselleştirilmiş İniş Anı Haritası", why: "İlk buluştuğunuz noktanın yıldız haritası veya sokak haritası — aşkın coğrafyası.", how: "Çerçeveletilmiş, altın baskı. Sade bir çerçeve içinde.", note: "O gece gökyüzü tam böyleydi. Sen değişmedin." },
+    { title: "Özel Yazılmış Şiir Kitapçığı", why: "El yapımı, küçük ebatta, içine sizin için yazılmış 5–7 kısa şiir.", how: "Balmumu mühürlü zarf içinde sunun.", note: "Her kelimesi senin için, sadece senin için." },
+    { title: "Fine Dining Tasting Menu Deneyimi", why: "Obje değil, an — birlikte yaşanacak ve hatırlanacak.", how: "Rezervasyonu kapalı zarfta verin, gece giysili hazır olun.", note: "Bu gece sadece seninle, dünyanın geri kalanı bekleyebilir." },
+    { title: "Vintage Parfüm Koleksiyonu", why: "Koku hafızanın en kalıcı kapısıdır. Her şişe bir an.", how: "Ahşap kutu içinde, her birinin neden seçildiğini anlatan kart.", note: "Seni koku olarak taşımak istedim — her yerde, her zaman." },
+    { title: "Altın Yaldızlı Anı Kitabı", why: "Birlikte çekilen fotoğraflar, biletler, notlar — el yapımı albüm.", how: "Son sayfayı boş bırakın: 'Bu sayfa devam edecek.'", note: "Bizim hikâyemizin ilk cildi." }
+  ],
+
+  partner_birthday_creative_luxury: [
+    { title: "Özel Tasarım Takı (İsim / Koordinat)", why: "Yalnızca ona ait olan bir obje — seri üretimin tam karşıtı.", how: "Kendi el yazınızla koordinatı veya tarih detayını tasarımcıya iletin.", note: "Dünyada biri — senin gibi." },
+    { title: "Atölye Deneyimi (Seramik / Cam Üfleme / Takı)", why: "Yaratıcı ruhlara obje değil, üretme hissi verin.", how: "İkisiniz birlikte katılın — sonuç ne olursa olsun anlam taşır.", note: "Beraber yarattık — bu seninki." },
+    { title: "Özel Illüstrasyon Portresi", why: "Bir sanatçıya ısmarlanan portreniz — luxury art piece.", how: "A3 özel kağıda baskı, sanatçı imzalı, çerçeveli.", note: "Seni gördüğüm gibi." },
+    { title: "Kişisel Müzik Albümü / Playlist Kutusu", why: "Onun için derlenen şarkılar, el yazılı notlarla.", how: "Eski plak kutusu içinde, her şarkının neden seçildiğini açıklayan kart.", note: "Her şarkı bir cümle — seninle konuşamadığım her." },
+    { title: "Tasarım Oteli Hafta Sonu", why: "En güçlü hediye: zaman ve yer.", how: "Odaya çiçek ve not önceden gönderilmeli.", note: "Bu hafta sonu sadece bize ait." }
+  ],
+
+  partner_valentines_wellness_emotional: [
+    { title: "Spa & Wellness Ritüel Paketi", why: "Günlük koşudan uzaklaşma, birlikte yenilenme.", how: "Ortak randevu alın — sürpriz olarak sunun.", note: "Seninle durmak, en güzel yolculuktur." },
+    { title: "Aromatik Mum Koleksiyonu", why: "Ev ortamını dönüştüren, duyguları tetikleyen ışık.", how: "Ahşap tepsi içinde, çay mumları ve büyük sütun mum kombini.", note: "Işığı yakınca seni düşün." },
+    { title: "Silk Pijama Seti", why: "Gündelik lüks — her sabah dokunulan bir hediye.", how: "Monogram işlemeli, zarif ambalaj içinde.", note: "Rahat olman — benim için yeterli." },
+    { title: "Kristal & Taş Koleksiyonu", why: "Estetik ve anlam bir arada — kuvars, ametist, ay taşı.", how: "Ahşap sergi tablasıyla, her taşın anlamını açıklayan kart.", note: "Her taş, sana bir dilekle seçildi." },
+    { title: "Meditation & Ritual Set", why: "Günlük ritüeli zenginleştiren düşünceli seçim.", how: "Palo Santo, kristal, hatıra defteri, silk ribbon ile birlikte.", note: "Sabahların senin olsun." }
+  ],
+
+  // ── MOTHER ──
+  mother_mothers_classic_emotional: [
+    { title: "El Yazısı Tarif Defteri", why: "Annenin tariflerini, el yazısını koruma altına alın.", how: "Özel ciltli defter — sizin el yazınızla bazı notlar ekleyin.", note: "Senin mutfağında büyüdüm. Bu kitap o anı taşıyor." },
+    { title: "Botanik Çay Koleksiyonu", why: "Her fincan bir sohbet daveti.", how: "Ahşap kutu, cam kavanozlar, altın etiketler.", note: "Seninle çay içmek en sevdiğim ritüelim." },
+    { title: "Kişisel Fotoğraf Sergisi Kitabı", why: "Ailenin fotoğrafları, profesyonel tasarımla ciltlenmiş.", how: "25–40 sayfa, hardcover, özel başlık.", note: "Senin yazdığın hikâyenin fotoğrafları." },
+    { title: "Spa Günü — Anne & Çocuk", why: "En değerli hediye: birlikte geçirilen zaman.", how: "İkili randevu — sürpriz olarak sabah zarfla verin.", note: "Bu gün sadece ikimize ait." },
+    { title: "Lavanta & Gül Yağı Seti", why: "Ev bakımını ritüele dönüştüren, şık kozmetik.", how: "Mermer tepsi üzerinde, altın detaylı ambalaj.", note: "Kendine iyi bak — biz hep buradayız." }
+  ],
+
+  // ── FATHER ──
+  father_birthday_intellectual_luxury: [
+    { title: "Özel Baskı Kitap Koleksiyonu", why: "Zihin alanını besleyen, fiziksel olarak da değerli kitaplar.", how: "3–5 kitap, bez ciltli veya deri kapak, altın baskılı.", note: "Bana düşünmeyi öğrettin — bu sefer ben seçtim." },
+    { title: "Uzman Kahve & Çay Ritüel Koleksiyonu", why: "Günlük bir alışkanlığı kaliteli ve keyifli bir ritüele dönüştürür.", how: "Ahşap kutu içinde özel çekirdek kahve, nitelikli çaylar ve küçük tadım kartlarıyla sun.", note: "Seninle bir fincanı paylaşmak için bekleyeceğim." },
+    { title: "Leather Desk Organizer Set", why: "Masası onun sahnesi — elegant düzen hissi.", how: "Full-grain deri, monogram işlenebilir.", note: "Masanda düzenin, zihnindeki gibi olsun." },
+    { title: "Tarihi Harita Koleksiyonu (Çerçeveli)", why: "Entelektüel ve estetik — tarihle diyalog.", how: "Siyah çerçeve, A2 baskı, mat kâğıt.", note: "Bu harita, onların dünyasını gördüğü gibi." },
+    { title: "Uzman Kahve Ekipman Seti", why: "Sabah ritüelini sanat düzeyine taşımak.", how: "Pour-over set, özel seçim tek köken çekirdek, termal kupa.", note: "Her sabahın bu kadar güzel olmasını hak ediyorsun." }
+  ],
+
+  // ── FRIEND ──
+  friend_birthday_creative_playful: [
+    { title: "Deneyim Hediye Kartı (Escape Room / Atölye)", why: "Birlikte yaşanacak an — objeyi unutursunuz, anıyı asla.", how: "El yapımı zarf, özel kart, gün seçimi size bırakılmış.", note: "Bu tarih için randevumuz var." },
+    { title: "Kişiselleştirilmiş Baskı Tişört / Sweatshirt", why: "İçeriden şaka, ortak referans — onu güldürecek.", how: "Kaliteli kumaş, minimal tasarım, özel paketleme.", note: "Sadece ikimiz anlıyoruz." },
+    { title: "Polaroid & Film Rulosu Seti", why: "Anları somutlaştırma aracı — analog nostalji.", how: "Retro kutu, ekstra filmler, küçük desen defteri.", note: "Çek, yapıştır, unut — sonra bul." },
+    { title: "Küratörlü Snack & Drink Kutusu", why: "Eğlenceli, kişiye özel, paylaşım odaklı.", how: "Mevsimlik ve özel ürünler, kraft ambalaj, elle yazılmış liste.", note: "Seninle yemek, her şeyden güzel." },
+    { title: "Mini Road Trip Kit", why: "Macera severlere: yolculuk aksesuar seti.", how: "Playlist kartı, küçük harita, kahve termosu, snack.", note: "İlk fırsatta yola çıkıyoruz." }
+  ],
+
+  friend_birthday_adventurous_experience: [
+    { title: "Paraşüt / Yamaç Paraşütü Deneyimi", why: "Bir kez yaşanacak his — verenin kendisi de beklemeli.", how: "Sertifika zarfında sun, fotoğrafçılık opsiyonunu ekle.", note: "Bu sefer korkusuz ol. Ben de atlıyorum." },
+    { title: "Konser / Festival Bileti Çifti", why: "Birlikte müzik — en saf bağ.", how: "Biletleri zarfta değil, özel bir kutuda sun.", note: "Bu geceyi hatırlayacaksın." },
+    { title: "Gece Yürüyüşü & Kamp Ekipmanı", why: "Aktif yaşam tutkununa sahadaki yardımcı.", how: "Compact gear, minimalist ambalaj.", note: "Bir gece için kayboluyor muyuz?" },
+    { title: "Yabancı Dil veya Müzik Kursu Aboneliği", why: "Gelişim yolculuğunu destekleyen thoughtful seçim.", how: "Dijital kart + elle yazılmış teşvik mektubu.", note: "Sende bu her zaman vardı." },
+    { title: "Lüks Çadır & Ateş Başlangıç Seti", why: "Glamping estetikle doğa deneyimi.", how: "Kahverengi kraft kutu, çam dalı detayı.", note: "Gökyüzü senin tavanın olsun." }
+  ],
+
+  // ── COLLEAGUE ──
+  colleague_promotion_classic_practical: [
+    { title: "Premium Deri Notebook & Kalem Seti", why: "Ofis masasına yakışan, sınırları bilen zarif seçim.", how: "Monogram detay eklenebilir, sade ambalaj.", note: "Hak ettiğin yere hoş geldin." },
+    { title: "Filtre Kahve Aboneliği (1 Ay)", why: "Pratik ama düşünceli — her sabah hatırlanır.", how: "İlk paket elle sunulur, geri kalanı kapıya gelir.", note: "Başarıların seni buldu. Kahven her sabah hazır." },
+    { title: "Wellness Uygulama Aboneliği", why: "Stresi yönetme aracı — iş hayatına gerçekten değer katar.", how: "Dijital kod + kart.", note: "Başarının kalıcı olması için." },
+    { title: "Masaüstü Bitki Seti (Succulents)", why: "Ofis ortamını insancıllaştıran, minimal estetik.", how: "Seramik saksı, küçük ahşap tepsisiyle.", note: "Masanın artık canı var." },
+    { title: "Özel Seçim Çay / Kahve Sepeti", why: "Paylaşıma açık, kimseyi rahatsız etmeyen zarif jest.", how: "Hasır sepet, altın kurdeleli, bireysel paketler.", note: "Bu başarıyı birlikte kutlayalım." }
+  ],
+
+  // ── MENTOR ──
+  mentor_graduation_intellectual_emotional: [
+    { title: "El Ciltli Özel Teşekkür Kitabı", why: "İçinde sizin yazdığınız mektup, fotoğraflar, hatıra — somut minnet.", how: "Hardcover, 20–30 sayfa, isme özel başlık.", note: "Siz bana yolumu gösterdiniz." },
+    { title: "Nadir Baskı Koleksiyoner Kitap", why: "Değer verenin değer verdiği bir obje.", how: "Özel ambalaj, beyaz eldiven sunumu.", note: "Bu kitap size ait — her zaman olacak." },
+    { title: "Anlamlı Eserlerin Baskısı (Fine Art Print)", why: "Ofis veya ev için estetik ve anlam barındıran seçim.", how: "Sanatçı imzalı, özel çerçeve.", note: "Sizin duvarınızda olsun — bir hatırlatıcı olarak." },
+    { title: "Premium Dolma Kalem", why: "Yazı yazan zihinlere el aletinin en güzeli.", how: "Özel kutu, mürekkep kartuşlarıyla.", note: "Sözleriniz kadar güçlü bir kalem." },
+    { title: "Konferans / Seminer Kaydı (İlgi Alanı)", why: "Öğrenmeye değer biçen birine öğrenme fırsatı.", how: "Basılı sertifika tarzı kart içinde sun.", note: "Sizden öğrendim — şimdi siz devam edin." }
+  ],
+
+  // ── CHILD ──
+  child_birthday_creative_playful: [
+    { title: "Kişiselleştirilmiş Hikâye Kitabı", why: "Çocuğun ana karakter olduğu, ismiyle yazılmış macera.", how: "Baskılatılmış, sert kapak, isim altın baskı.", note: "Senin hikâyen — sen yazıyorsun." },
+    { title: "Sanat Atölye Paketi (Deluxe)", why: "Yaratıcılığı araçlarla desteklemek.", how: "Ahşap kutu, boya / kalem / kağıt / şablon seti.", note: "Her boş kâğıt seni bekliyor." },
+    { title: "Gece Gökyüzü Projektörü", why: "Yatmadan önce masal kadar güzel bir ritüel.", how: "Basit kurulum, renkli yıldız modu.", note: "Yıldızları sana getirdim." },
+    { title: "Interaktif Bilim Seti", why: "Merakı besleyen, keşfettiren oyun.", how: "Deney kitleri, rehber kitapçık.", note: "Her soru bir keşifin başlangıcı." },
+    { title: "Özel İsimli Ahşap Oyun Seti", why: "Fiziksel, somut, kişisel — dijitalin karşısında duran seçim.", how: "El yapımı görünüm, isim gravür.", note: "Bu sadece senin." }
+  ]
+};
+
+/* ══════════════════════════════════
+   GIFT MATCHING
+══════════════════════════════════ */
+function matchGifts() {
+  const { who, occasion, personality, feeling } = state;
+
+  // Build lookup keys from most specific to most general
+  const keys = [
+    `${who}_${occasion}_${personality}_${feeling}`,
+    `${who}_${occasion}_${personality}`,
+    `${who}_${occasion}`,
+    `${who}_${personality}_${feeling}`,
+    `${who}_${personality}`,
+    `${who}`
+  ];
+
+  for (const k of keys) {
+    if (giftDB[k]) return giftDB[k];
+  }
+
+  // fallback: find any key that starts with who
+  const fallback = Object.keys(giftDB).find(k => k.startsWith(who));
+  if (fallback) return giftDB[fallback];
+
+  // universal fallback
+  return giftDB['partner_anniversary_classic_emotional'];
+}
+
+/* ══════════════════════════════════
+   RESULT GENERATION
+══════════════════════════════════ */
+const whoLabels = {
+  partner:'Sevgili / Eş', mother:'Anne', father:'Baba',
+  friend:'Arkadaş', sibling:'Kardeş', colleague:'İş Arkadaşı',
+  mentor:'Mentor / Hoca', child:'Çocuk'
+};
+const occasionLabels = {
+  birthday:'Doğum Günü', anniversary:'Yıldönümü', valentines:'Sevgililer Günü',
+  graduation:'Mezuniyet', promotion:'Terfi', mothers:"Anneler / Babalar",
+  newyear:'Yeni Yıl', justbecause:'Nedensiz'
+};
+const personalityLabels = {
+  classic:'Klasik & Zarif', creative:'Yaratıcı', adventurous:'Maceracı',
+  intellectual:'Entelektüel', wellness:'Huzur', tech:'Teknoloji'
+};
+const feelingLabels = {
+  luxury:'Ayrıcalıklı', emotional:'Duygusal', playful:'Eğlenceli',
+  practical:'Kullanışlı', experience:'Deneyim'
+};
+
+function generateResults() {
+  const gifts = matchGifts();
+
+  // Profile
+  document.getElementById('profileText').textContent =
+    `${whoLabels[state.who]} · ${occasionLabels[state.occasion]} · ₺${state.budget.toLocaleString('tr-TR')}`;
+
+  document.getElementById('resultTitle').textContent =
+    `${whoLabels[state.who]} için ${occasionLabels[state.occasion]} Önerileri`;
+
+  document.getElementById('resultSubtitle').textContent =
+    `${personalityLabels[state.personality] || ''} profiliyle ${feelingLabels[state.feeling] || ''} hissi birleşince — işte bu liste oluştu.`;
+
+  // Gift cards
+  const container = document.getElementById('giftCards');
+  container.innerHTML = '';
+  gifts.forEach((g, i) => {
+    const div = document.createElement('div');
+    div.className = 'gift-card glass';
+    div.innerHTML = `
+      <div class="gift-number">0${i+1}</div>
+      <button class="fav-btn" id="fav${i}" onclick="toggleFav(${i}, '${g.title}')">♡</button>
+      <div class="gift-title">${g.title}</div>
+      <div class="gift-tags">
+        <span class="tag">${personalityLabels[state.personality]||''}</span>
+        <span class="tag">${feelingLabels[state.feeling]||''}</span>
+        <span class="tag">₺${state.budget.toLocaleString('tr-TR')}</span>
+      </div>
+      <div class="gift-desc">${g.why}</div>
+      <div class="gift-why">Nasıl sunmalısınız?</div>
+      <div class="gift-how">${g.how}</div>
+      <div class="gift-note-preview">"${g.note}"</div>
+    `;
+    container.appendChild(div);
+  });
+
+  // Budget split
+  renderBudgetSplit(state.budget);
+
+  // Last minute
+  renderLastMin();
+
+  goTo(6);
+}
+
+/* ══════════════════════════════════
+   BUDGET SPLIT
+══════════════════════════════════ */
+function renderBudgetSplit(total) {
+  const mainPct   = 0.70;
+  const packPct   = 0.15;
+  const extraPct  = 0.15;
+
+  const main   = Math.round(total * mainPct);
+  const pack   = Math.round(total * packPct);
+  const extra  = Math.round(total * extraPct);
+
+  const container = document.getElementById('budgetSplit');
+  container.innerHTML = `
+    <div class="budget-split-row">
+      <span class="split-icon">🎁</span>
+      <div class="split-info">
+        <div class="split-label">Ana Hediye</div>
+        <div class="split-detail">Toplam bütçenin %70'i — asıl etki buradan gelir</div>
+      </div>
+      <div style="text-align:right">
+        <div class="split-amount">₺${main.toLocaleString('tr-TR')}</div>
+        <div class="split-pct">%70</div>
+      </div>
+    </div>
+    <div class="budget-split-row">
+      <span class="split-icon">✨</span>
+      <div class="split-info">
+        <div class="split-label">Paketleme & Sunum</div>
+        <div class="split-detail">Ambalaj, kurdele, not kartı, kutu</div>
+      </div>
+      <div style="text-align:right">
+        <div class="split-amount">₺${pack.toLocaleString('tr-TR')}</div>
+        <div class="split-pct">%15</div>
+      </div>
+    </div>
+    <div class="budget-split-row">
+      <span class="split-icon">🌸</span>
+      <div class="split-info">
+        <div class="split-label">Küçük Ek Hediye</div>
+        <div class="split-detail">Çiçek, mum, kuru çiçek, küçük sürpriz</div>
+      </div>
+      <div style="text-align:right">
+        <div class="split-amount">₺${extra.toLocaleString('tr-TR')}</div>
+        <div class="split-pct">%15</div>
+      </div>
+    </div>
+    <div style="margin-top:20px; padding:16px 20px; background:rgba(201,168,76,0.04); border-radius:12px;">
+      <div style="font-size:12px; color:var(--text-sub); font-family:'Helvetica Neue',sans-serif; line-height:1.7;">
+        <strong style="color:var(--gold);">Altın Kural:</strong> Sunum bütçeye dahil edilmediğinde 
+        paketleme çoğunlukla ihmal edilir. Oysa alıcının ilk gördüğü şey sunumdur.
+        Bütçenizin en az %15'ini ambalaja ayırın — bu yatırım hissiyatı iki katına çıkarır.
+      </div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════
+   LAST MINUTE
+══════════════════════════════════ */
+function renderLastMin() {
+  const who = state.who;
+  const lastMin = {
+    partner: [
+      { emoji:'🌹', title:'Çiçek Buketi (Tercih Ettiği Renk)', desc:'Hazır değil — floristten tek renk tazesi. Minimalist ambalaj.' },
+      { emoji:'🕯️', title:'Kaliteli Mum + Kısa Not', desc:'Koku mağazasından premium mum. Güzel bir not kartı efekti yaratır.' },
+      { emoji:'☕', title:'Özel Kahve + Kahvaltı Sepeti', desc:'Kaliteli kahve markası + croissant + meyve = şık sürpriz.' }
+    ],
+    mother: [
+      { emoji:'🌺', title:'Taze Çiçek + El Yazılı Kart', desc:'Lavanta veya papatya buketi — not en az çiçek kadar değerli.' },
+      { emoji:'🍰', title:'Özel Pasta Siparişi', desc:'Artisanal fırından günü kurtaran tatlı jest.' },
+      { emoji:'💆', title:'Spa Hediye Kartı', desc:'Aynı gün alınabilir, teslim edilebilir — etkisi günler sürer.' }
+    ],
+    friend: [
+      { emoji:'🎟️', title:'Online Etkinlik / Konser Bileti', desc:'Dijital teslimat, anlık sürpriz etkisi.' },
+      { emoji:'🍕', title:'Favori Restoran Gift Card', desc:'Birlikte gideceğiniz yere kart — an planlanmış olur.' },
+      { emoji:'📦', title:'Küratörlü Online Hediye Kutusu', desc:'Hızlı kargo seçeneğiyle aynı gün veya ertesi.' }
+    ],
+    default: [
+      { emoji:'🛍️', title:'Premium Marka Gift Card', desc:'Markayı alıcıya göre seçin — boş kart değil, düşünülmüş seçim.' },
+      { emoji:'🌿', title:'Aromatik Bitki / Succulents', desc:'Bitki dükkanından anında, anlamlı ve canlı.' },
+      { emoji:'📖', title:'Kişiselleştirilmiş Not Defteri', desc:'Kırtasiyeden seçilen kaliteli defter + kalem — her zaman işe yarar.' }
+    ]
+  };
+
+  const items = lastMin[who] || lastMin.default;
+  const container = document.getElementById('lastMinCards');
+  container.innerHTML = '';
+  items.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'budget-split-row';
+    div.style.marginBottom = '10px';
+    div.innerHTML = `
+      <span class="split-icon">${item.emoji}</span>
+      <div class="split-info">
+        <div class="split-label">${item.title}</div>
+        <div class="split-detail">${item.desc}</div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+/* ══════════════════════════════════
+   NOTE GENERATOR
+══════════════════════════════════ */
+function generateNote() {
+  const name  = document.getElementById('noteName').value.trim() || 'Sana';
+  const tone  = document.getElementById('noteTone').value;
+  const who   = state.who;
+  const occ   = state.occasion;
+
+  const notes = {
+    romantic: [
+      `Sevgili ${name},\n\nBu kutuda sana verebileceğim en güzel şeyi koymaya çalıştım. Ama fark ettim ki — en güzel şey saten kurdelenin altında değil. O, seninle geçirdiğim her anda saklı.\n\nSeni seviyorum.`,
+      `${name},\n\nBazı kelimeler hediyeden ağır gelir. Bu da öyle. Yazmaya çalışıyorum ama bulamıyorum — sadece şunu söyleyebiliyorum: Seninle olan her an, benim için en büyük hediye.\n\nSeninle.`
+    ],
+    warm: [
+      `Sevgili ${name},\n\nBunu seçerken seni düşündüm. Sana ne yakışır, ne güldürür, ne mutlu eder diye. Umarım içinde hissettirdiğimi verebilmişimdir: Sen çok değerlisin.\n\nSevgiyle.`,
+      `${name},\n\nHayatıma kattığın her şey için — bu küçük kutu büyük bir teşekkür taşıyor.\n\nSevgiyle, her zaman.`
+    ],
+    elegant: [
+      `${name},\n\nBu hediye, sizi ne kadar önemsediğimi söylemek için seçilmiş bir jest. Kelimeler yetersiz kalır — umuyorum ki bu obje biraz aktarabilir.\n\nSaygı ve takdirle.`,
+      `Değerli ${name},\n\nBu özel günün, sizi hak ettiğiniz şekilde kutlanmasını istedim. Küçük ama özle seçilmiş.\n\nSayılarınızla.`
+    ],
+    playful: [
+      `Hey ${name},\n\nHerhalde beklediğin en iyi hediye bu. (En azından öyle umuyorum 😅) Açarken beni düşün — yanında olabilirdim ama merak etmek daha heyecanlı.\n\nSevgiyle, komik ama ciddi ben.`,
+      `${name}!\n\nBu hediyeyi seçmek 3 dakika sürdü. Ama seni seçmek — bir ömür. Artık kapat gözlerini, aç kutunu.\n\nSevgiler.`
+    ],
+    formal: [
+      `Sayın ${name},\n\nBu anlamlı günde, şahsınıza olan saygı ve takdirimi ifade etmek istedim. Alçakgönüllü bir jest olarak sunulan bu hediyenin, sizi memnun etmesi en büyük dileğimdir.\n\nSaygılarımla.`,
+      `${name} Hanım/Bey,\n\nBaşarınızı ve bu özel günü kutlamak, benim için onur verici. Bu küçük hediyeyi, sizin için duyduğum hayranlığın bir yansıması olarak sunuyorum.\n\nSaygıyla.`
+    ]
+  };
+
+  const pool = notes[tone] || notes.warm;
+  const text = pool[Math.floor(Math.random() * pool.length)];
+
+  document.getElementById('noteOutput').innerHTML = `
+    <div class="note-output glass">
+      <div class="note-text">${text.replace(/\n/g, '<br>')}</div>
+      <div class="note-signature">— ${new Date().toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'})}</div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════
+   TABS
+══════════════════════════════════ */
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['gifts','note','budget','lastmin'][i] === tab);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'tab-'+tab);
+  });
+}
+
+/* ══════════════════════════════════
+   FAVORITES
+══════════════════════════════════ */
+function toggleFav(idx, title) {
+  const btn = document.getElementById('fav'+idx);
+  const exists = state.favorites.findIndex(f => f.title === title);
+  if (exists >= 0) {
+    state.favorites.splice(exists, 1);
+    btn.classList.remove('active');
+    btn.textContent = '♡';
+    showToast('Favorilerden çıkarıldı');
+  } else {
+    state.favorites.push({ title, idx });
+    btn.classList.add('active');
+    btn.textContent = '♥';
+    showToast('Favorilere eklendi ✦');
+  }
+  document.getElementById('favCount').textContent = state.favorites.length;
+  document.getElementById('favBadge').classList.toggle('visible', state.favorites.length > 0);
+}
+
+function showFavorites() {
+  const list = document.getElementById('favList');
+  if (state.favorites.length === 0) {
+    list.innerHTML = '<p style="color:var(--text-sub); font-family:Helvetica Neue,sans-serif; font-size:14px;">Henüz favori eklemediniz.</p>';
+  } else {
+    list.innerHTML = state.favorites.map(f => `
+      <div class="glass" style="padding:20px 24px; margin-bottom:12px; border-radius:12px;">
+        <div style="font-size:16px; color:var(--cream); margin-bottom:6px;">${f.title}</div>
+        <div style="font-size:11px; color:var(--gold); font-family:'Helvetica Neue',sans-serif; letter-spacing:1.5px; text-transform:uppercase;">
+          ${whoLabels[state.who]||''} · ${occasionLabels[state.occasion]||''}
+        </div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('favPanel').style.display = 'block';
+}
+
+function closeFavorites() {
+  document.getElementById('favPanel').style.display = 'none';
+}
+
+/* ══════════════════════════════════
+   TOAST
+══════════════════════════════════ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ══════════════════════════════════
+   INIT
+══════════════════════════════════ */
+updateBudget(1500);
+</script>
+</body>
+</html>
